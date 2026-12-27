@@ -18,7 +18,7 @@
 
 the source of **[movievault.ashwin.co.in](https://movievault.ashwin.co.in)**. search any film, series, anime or person, see which of your services a title streams on tonight, follow a whole franchise in release order, and keep a vault of what to watch next.
 
-it is a react spa that calls tmdb directly, except in india, where most isps block tmdb and requests go through a tmdb proxy on cloudflare pages instead. the routes are not the interesting part. the interesting parts are the reel, which is a spring solved by hand rather than a dependency, and the case you tap, which is the same case that opens on the next page.
+it is a react spa that calls tmdb directly, except in india, where most isps block tmdb and requests go through a tmdb proxy on cloudflare pages instead. the two parts worth reading are the reel, a spring solved by hand, and the case you tap, which flies across and opens on the next page.
 
 ## what it does
 
@@ -55,7 +55,7 @@ it is a react spa that calls tmdb directly, except in india, where most isps blo
 - **settings.** appearance, language, watch apps, and the live tmdb connection. the gear carries a dot when that connection is down.
 - **light and dark.** follows the system unless you pick one.
 
-## the reel is maths, not a dependency
+## how the reel moves
 
 every case sits on a ring. its angle is its offset from the front times a fixed step, 30° on narrow screens and 22° from 720 px up, and the radius falls out of the case width so neighbours never overlap:
 
@@ -72,12 +72,10 @@ pos = target + (x0 + c * dt) * decay;
 vel = (v0 - w * c * dt) * decay;
 ```
 
-everything else follows from that.
-
 - **one spring, two feels.** a drag, a key or a tap sets `w` to 15, so the ring snaps. autoplay sets it to 6.5, so it glides.
 - **flicks carry.** release velocity comes from the last 90 ms of pointer samples rather than the last two events, goes straight into the spring as its starting velocity, and can carry the ring at most five cases.
 - **nothing renders per frame.** transforms go straight to the node. react only hears about it when the case in front changes.
-- **it stops when it stops.** once the ring is within 0.0006 of a case and barely moving, the rAF loop ends and the position is saved for the session, so coming back puts you where you were.
+- **it stops when it settles.** once the ring is within 0.0006 of a case and barely moving, the rAF loop ends and the position is saved for the session, so coming back puts you where you were.
 - **autoplay waits its turn.** it holds while you hover the ring or the caption under it, while a case has focus, while the tab is hidden, and while less than 35% of the reel is on screen.
 - **a small ring to draw.** only the cases within 3.6 steps of the front are painted, and the outer ones fade from 2.3 steps out.
 
@@ -89,17 +87,17 @@ it is a flip done with the web animations api. the page it lands on is not mount
 
 every other navigation goes through the view transitions api, through react router's data router.
 
-## requests are honest about failing
+## requests and retries
 
-there is no data fetching library either. a small `useQuery` hook handles the page state, backed by the tmdb client's request cache.
+there is no data fetching library. a small `useQuery` hook handles the page state, backed by the tmdb client's request cache.
 
 - **a cache that remembers.** page results live for ten minutes in memory and in `sessionStorage`, so going back paints at once. reference lists such as providers, regions and genres are cached for a day, and data already returned with a title fills the matching client cache entries. results stay on screen while new ones load, so nothing flashes empty.
 - **retries that back off.** a failed request tries three times, waiting 400 ms and then 1 s, plus jitter. a rejected key or a 404 does not retry, because it will not get better.
-- **a pill only when it is true.** the app watches the requests it really makes, not a ping. the status pill only appears when tmdb is unreachable, you are offline, or the key is wrong, and its retry button replays every query that failed.
+- **a status pill.** the app judges the connection by the requests it really makes. the pill only appears when tmdb is unreachable, you are offline, or the key is wrong, and its retry button replays every query that failed.
 
 ## the design
 
-- **restraint.** a warm off-white ground, near-black ink, one red for saving, and pastel chips for browsing.
+- **colour.** a warm off-white ground, near-black ink, one red for saving, and pastel chips for browsing.
 - **one family.** geist for everything, geist mono for small numbers like years.
 - **phones first.** a search dock that rides above the keyboard, sheets you drag to dismiss, 44 px touch targets and safe-area padding, scaling up to a two-column detail page and a wider ring.
 - **calm loading.** skeletons match the real layout and share one synchronised sweep, and images fade in rather than pop.
@@ -166,7 +164,7 @@ src/
 
 ## known rough edges
 
-- **mostly one bundle.** the app ships as one chunk, about 145 KB gzipped. only the ratings graph and the episode sheet are split out, and they load when you open them.
+- **mostly one bundle.** the app ships as one chunk, about 150 KB gzipped. only the ratings graph and the episode sheet are split out, and they load when you open them.
 - **no server rendering**, so the page is empty until react mounts.
 - **universes are hand-picked.** the eighteen franchises are a list in [`src/lib/universes.js`](src/lib/universes.js), not something tmdb exposes.
 

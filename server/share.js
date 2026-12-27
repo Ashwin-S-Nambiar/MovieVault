@@ -104,7 +104,7 @@ async function resolveShareMeta(
   meta.description =
     kind === 'universe'
       ? `Every ${meta.name} film in release order, with where each one streams.`
-      : `Explore ${meta.name.toLowerCase()} details and find what to watch on MovieVault.`;
+      : `${meta.name} on MovieVault, with where to stream films, series and anime.`;
   if (curated) {
     meta.artwork = curated.backdrop;
     return meta;
@@ -143,7 +143,7 @@ async function resolveShareMeta(
         data.biography ||
         (kind === 'universe'
           ? `Every ${meta.name} film in release order, with where each one streams.`
-          : `Explore ${meta.name} on MovieVault, with films, series and where to stream them.`),
+          : `${meta.name} on MovieVault, with where to stream films, series and anime.`),
     );
     meta.artwork =
       data.poster_path ||

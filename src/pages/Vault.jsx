@@ -33,7 +33,7 @@ export default function Vault() {
     image: pageImage('vault'),
     title: 'Your vault',
     description:
-      'Everything you want to watch, in one place, with where each title is streaming right now.',
+      'Everything you want to watch, with where each title is streaming right now.',
   });
 
   const counts = {};

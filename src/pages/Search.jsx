@@ -676,7 +676,7 @@ export default function Search() {
 
             {results.error && !filtered.length ? (
               <div className="state">
-                <h2>Search is having a moment</h2>
+                <h2>Couldn't search just now</h2>
                 <p>{results.error.message}</p>
                 <button type="button" className="btn" onClick={results.retry}>
                   Try again

@@ -367,8 +367,8 @@ export default function Home() {
           query={anime}
         />
         <ItemShelf
-          title="Critically loved films"
-          sub="The best reviewed, all time"
+          title="Top rated films"
+          sub="Rated highest by TMDB users"
           to="/search?type=movie&sort=rating"
           query={topRated}
         />

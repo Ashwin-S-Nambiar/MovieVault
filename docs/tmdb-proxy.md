@@ -99,7 +99,7 @@ backslashes, URLs and paths outside the inventory are rejected.
 
 Queries use per-endpoint validators, including the actual language, region,
 search, pagination, image-language and discover sort/filter fields. Pages are
-bounded to TMDB's 1–500 range, ID lists to 50 entries, search text to 500
+bounded to TMDB's range of 1 to 500, ID lists to 50 entries, search text to 500
 characters, and append lists to 20 unique allowed resources. Duplicate and
 unknown parameters are rejected, including caller-provided `api_key`, session
 IDs, tokens and callbacks. The proxy creates a new upstream query and inserts
