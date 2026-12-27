@@ -15,7 +15,7 @@
     "prepare": "simple-git-hooks"
   },
   "dependencies": {
-    "@cf-wasm/og": "0.5.0",
+    "@cf-wasm/og": "0.8.1",
     "@tabler/icons-react": "^3.51.0",
     "@tailwindcss/vite": "^4.3.5",
     "react": "^19.3.1",
@@ -45,7 +45,6 @@
     "node": "24.x"
   },
   "overrides": {
-    "satori": "0.33.5",
     "fflate": "0.7.5"
   }
 }

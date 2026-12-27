@@ -49,11 +49,11 @@ test('metadata HTML helper escapes movie data and uses matching versioned OG/Twi
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
   assert.match(
     html,
-    /property="og:image" content="https:\/\/movievault.ashwin.co.in\/api\/og\?route=%2Fmovie%2F550&amp;v=1"/,
+    /property="og:image" content="https:\/\/movievault.ashwin.co.in\/api\/og\?route=%2Fmovie%2F550&amp;v=2"/,
   );
   assert.match(
     html,
-    /name="twitter:image" content="https:\/\/movievault.ashwin.co.in\/api\/og\?route=%2Fmovie%2F550&amp;v=1"/,
+    /name="twitter:image" content="https:\/\/movievault.ashwin.co.in\/api\/og\?route=%2Fmovie%2F550&amp;v=2"/,
   );
   assert.match(html, /property="og:image:type" content="image\/png"/);
   assert.match(html, /href="https:\/\/movievault.ashwin.co.in\/movie\/550"/);
@@ -114,26 +114,26 @@ test('artwork only comes from the fixed TMDB image origin and accepted image typ
 test('image requests normalize cache keys, reject unsupported routes, and do not cache a failed lookup', async () => {
   const invalid = await imageRequest(
     new Request(
-      'https://movievault.ashwin.co.in/api/og?route=%2Fcompany%2F1&v=1',
+      'https://movievault.ashwin.co.in/api/og?route=%2Fcompany%2F1&v=2',
     ),
   );
   assert.equal(invalid.status, 404);
   const redirect = await imageRequest(
     new Request(
-      'https://movievault.ashwin.co.in/api/og?route=/movie/550&v=1&noise=123',
+      'https://movievault.ashwin.co.in/api/og?route=/movie/550&v=2&noise=123',
     ),
   );
   assert.equal(redirect.status, 308);
   assert.equal(
     redirect.headers.get('location'),
-    'https://movievault.ashwin.co.in/api/og?route=%2Fmovie%2F550&v=1',
+    'https://movievault.ashwin.co.in/api/og?route=%2Fmovie%2F550&v=2',
   );
   const oldKey = process.env.TMDB_API_KEY;
   process.env.TMDB_API_KEY = '';
   try {
     const response = await imageRequest(
       new Request(
-        'https://movievault.ashwin.co.in/api/og?route=%2Fmovie%2F550&v=1',
+        'https://movievault.ashwin.co.in/api/og?route=%2Fmovie%2F550&v=2',
       ),
     );
     assert.equal(response.headers.get('cache-control'), 'no-store');
