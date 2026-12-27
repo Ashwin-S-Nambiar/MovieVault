@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-import { routeImage } from './share-image';
-import { img } from './tmdb';
 
 const SITE = 'MovieVault';
 const ORIGIN = 'https://movievault.ashwin.co.in';
@@ -26,7 +24,8 @@ function setMeta(attr, key, value) {
 const clip = (text, max = 160) =>
   text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 
-export const backdropImage = (path) => (path ? img(path, 'w1280') : null);
+export const backdropImage = (path) =>
+  path ? `https://image.tmdb.org/t/p/w1280${path}` : null;
 
 export function usePageMeta({ title, description, image, type = 'website' }) {
   const { pathname } = useLocation();
@@ -38,21 +37,15 @@ export function usePageMeta({ title, description, image, type = 'website' }) {
     const path =
       pathname === '/index.html' ? '/' : pathname.replace(/\/$/, '') || '/';
     const url = `${ORIGIN}${path}`;
-    const shareImage =
-      routeImage(path) ||
-      (/^\/(person|company|network|keyword)\//.test(path)
-        ? DEFAULT_IMAGE
-        : image || DEFAULT_IMAGE);
+    const shareImage = /^\/(person|company|network|keyword)\//.test(path)
+      ? DEFAULT_IMAGE
+      : image || DEFAULT_IMAGE;
     document.title = fullTitle;
     setMeta('name', 'description', desc);
     setMeta('property', 'og:title', fullTitle);
     setMeta('property', 'og:description', desc);
     setMeta('property', 'og:image', shareImage);
-    setMeta(
-      'property',
-      'og:image:type',
-      routeImage(path) ? 'image/png' : 'image/jpeg',
-    );
+    setMeta('property', 'og:image:type', 'image/jpeg');
     setMeta('property', 'og:url', url);
     setMeta('property', 'og:type', type);
     setMeta('name', 'twitter:title', fullTitle);
