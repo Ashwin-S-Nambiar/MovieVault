@@ -42,10 +42,5 @@ export function pageHtml(template, meta) {
     /<link\b[^>]*rel="canonical"[^>]*>/,
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
   );
-  if (meta.status === 404)
-    html = html.replace(
-      '</head>',
-      '<meta name="robots" content="noindex" /></head>',
-    );
   return html;
 }
